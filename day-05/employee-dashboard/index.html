@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Employee Management Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h1>Employee Management Dashboard</h1>
+        <p>Manage your organization's employee records</p>
+    </header>
+
+    <main>
+        <section class="stats">
+            <div class="stat-card">
+                <h3>Total Employees</h3>
+                <p id="totalEmployees">0</p>
+            </div>
+            <div class="stat-card">
+                <h3>Departments</h3>
+                <p id="totalDepartments">0</p>
+            </div>
+        </section>
+
+        <section class="controls">
+            <input id="searchInput" type="text"
+                placeholder="Search employees...">
+
+            <select id="departmentFilter">
+                <option value="">All Departments</option>
+                <option value="IT">IT</option>
+                <option value="HR">HR</option>
+                <option value="Finance">Finance</option>
+            </select>
+
+            <select id="sortSelect">
+                <option value="name">Sort by Name</option>
+                <option value="salary">Sort by Salary</option>
+            </select>
+
+            <button id="addEmployeeBtn">+ Add Employee</button>
+        </section>
+
+        <section class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Department</th>
+                        <th>Position</th>
+                        <th>Salary</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="employeeTable"></tbody>
+            </table>
+        </section>
+
+        <section id="employeeFormSection" class="form-section hidden">
+            <h2 id="formTitle">Add Employee</h2>
+
+            <form id="employeeForm">
+                <input type="hidden" id="employeeId">
+
+                <input id="name" placeholder="Employee name" required>
+                <input id="email" type="email" placeholder="Email" required>
+
+                <select id="department" required>
+                    <option value="">Select department</option>
+                    <option value="IT">IT</option>
+                    <option value="HR">HR</option>
+                    <option value="Finance">Finance</option>
+                </select>
+
+                <input id="position" placeholder="Position" required>
+                <input id="salary" type="number" min="0"
+                    placeholder="Salary" required>
+
+                <button type="submit">Save Employee</button>
+                <button type="button" id="cancelBtn">Cancel</button>
+            </form>
+        </section>
+
+        <p id="message"></p>
+    </main>
+
+    <script src="app.js"></script>
+</body>
+</html>

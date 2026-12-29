@@ -1,0 +1,34 @@
+[
+  {
+    "id": 1,
+    "name": "Amit Sharma",
+    "email": "amit@example.com",
+    "department": "IT",
+    "position": "Software Developer",
+    "salary": 40000
+  },
+  {
+    "id": 2,
+    "name": "Priya Patil",
+    "email": "priya@example.com",
+    "department": "HR",
+    "position": "HR Executive",
+    "salary": 35000
+  },
+  {
+    "id": 3,
+    "name": "Rahul Verma",
+    "email": "rahul@example.com",
+    "department": "Finance",
+    "position": "Accountant",
+    "salary": 45000
+  },
+  {
+    "id": 4,
+    "name": "Sneha Deshmukh",
+    "email": "sneha@example.com",
+    "department": "IT",
+    "position": "Frontend Developer",
+    "salary": 50000
+  }
+]
