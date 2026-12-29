@@ -1,0 +1,14 @@
+[
+    {
+        "id": 1,
+        "name": "gauri",
+        "department": "cse",
+        "salary": 40000.0
+    },
+    {
+        "id": 2,
+        "name": "meeta",
+        "department": "sales",
+        "salary": 50000.0
+    }
+]
