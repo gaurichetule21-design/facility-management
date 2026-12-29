@@ -1,0 +1,2 @@
+cleanliness_score,odor_score,waste_level,complaints,footfall,hours_since_cleaning,predicted_hygiene_risk
+55,8,85,15,900,50,High
