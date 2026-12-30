@@ -1,0 +1,72 @@
+<div class="details-page">
+
+  <div class="page-header">
+    <h1>Facility Details</h1>
+    <p>View information about the selected facility.</p>
+
+    <a routerLink="/facilities" class="back-link">
+      ← Back to Facilities
+    </a>
+  </div>
+
+  @if (loading) {
+    <p class="message">Loading facility details...</p>
+  }
+
+  @if (errorMessage) {
+    <p class="error-message">{{ errorMessage }}</p>
+  }
+
+  @if (facility) {
+    <div class="details-card">
+
+      <div class="details-header">
+        <div>
+          <h2>{{ facility.facility_name }}</h2>
+          <p>Facility ID: {{ facility.id }}</p>
+        </div>
+
+        <span class="status"
+          [class.active]="facility.condition_status === 'Good' || facility.condition_status === 'Excellent'"
+          [class.maintenance]="facility.condition_status === 'Average' || facility.condition_status === 'Poor'">
+          {{ facility.condition_status }}
+        </span>
+      </div>
+
+      <div class="details-grid">
+
+        <div class="detail-item">
+          <label>Facility ID</label>
+          <strong>{{ facility.id }}</strong>
+        </div>
+
+        <div class="detail-item">
+          <label>Facility Name</label>
+          <strong>{{ facility.facility_name }}</strong>
+        </div>
+
+        <div class="detail-item">
+          <label>Location</label>
+          <strong>{{ facility.location }}</strong>
+        </div>
+
+        <div class="detail-item">
+          <label>Facility Type</label>
+          <strong>{{ facility.facility_type }}</strong>
+        </div>
+
+        <div class="detail-item">
+          <label>Condition Status</label>
+          <strong>{{ facility.condition_status }}</strong>
+        </div>
+
+        <div class="detail-item">
+          <label>Created At</label>
+          <strong>{{ facility.created_at }}</strong>
+        </div>
+
+      </div>
+    </div>
+  }
+
+</div>

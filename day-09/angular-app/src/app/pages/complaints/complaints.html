@@ -1,0 +1,84 @@
+<div class="complaints-page">
+
+  <div class="page-header">
+    <div>
+      <h1>Complaints</h1>
+      <p>View and monitor reported facility issues.</p>
+    </div>
+
+    <span class="total-count">
+      Total Complaints: {{ complaints.length }}
+    </span>
+  </div>
+
+
+<div class="filters">
+
+  <input
+    type="text"
+    placeholder="Search by complaint, facility or user..."
+    [(ngModel)]="searchText"
+  />
+
+  <select [(ngModel)]="selectedStatus">
+    <option value="All">All Statuses</option>
+    <option value="Pending">Pending</option>
+    <option value="In Progress">In Progress</option>
+    <option value="Resolved">Resolved</option>
+  </select>
+
+</div>
+
+
+  @if (loading) {
+    <p class="loading">Loading complaints...</p>
+  }
+
+  @if (errorMessage) {
+    <p class="error">{{ errorMessage }}</p>
+  }
+
+  @if (!loading && !errorMessage) {
+
+    <div class="table-container">
+
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Complaint</th>
+            <th>Facility</th>
+            <th>Reported By</th>
+            <th>Description</th>
+            <th>Status</th>
+            <th>Reported Date</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          @for (complaint of filteredComplaints; track complaint.id) {
+            <tr>
+              <td>{{ complaint.id }}</td>
+              <td>{{ complaint.complaint_title }}</td>
+              <td>{{ complaint.facility?.facility_name || 'N/A' }}</td>
+              <td>{{ complaint.user?.name || 'N/A' }}</td>
+              <td>{{ complaint.description }}</td>
+              <td>
+                <span class="status" [class]="complaint.status.toLowerCase().replace(' ', '-')">
+                  {{ complaint.status }}
+                </span>
+              </td>
+              <td>{{ complaint.created_at }}</td>
+            </tr>
+          } @empty {
+            <tr>
+              <td colspan="7">No complaints found.</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+
+    </div>
+  }
+
+</div>

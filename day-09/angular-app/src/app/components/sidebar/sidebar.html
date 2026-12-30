@@ -1,0 +1,31 @@
+<aside class="sidebar">
+  <p class="menu-heading">MAIN MENU</p>
+
+  <nav>
+    <a routerLink="/dashboard" routerLinkActive="active"
+       [routerLinkActiveOptions]="{ exact: true }">
+      <span>▦</span> Dashboard
+    </a>
+
+    <a routerLink="/facilities" routerLinkActive="active">
+      <span>▣</span> Facilities
+    </a>
+
+    <a routerLink="/inspections" routerLinkActive="active">
+      <span>☑</span> Inspections
+    </a>
+
+    <a routerLink="/complaints" routerLinkActive="active">
+      <span>⚠</span> Complaints
+    </a>
+
+    <a routerLink="/inspections/new" routerLinkActive="active">
+      <span>＋</span> New Inspection
+    </a>
+  </nav>
+
+  <div class="sidebar-footer">
+    <p>FacilityPro</p>
+    <small>Facility Management v1.0</small>
+  </div>
+</aside>

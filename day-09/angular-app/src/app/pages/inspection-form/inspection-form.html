@@ -1,0 +1,101 @@
+
+<div class="form-page">
+
+  <a routerLink="/inspections" class="back-link">
+    ← Back to Inspections
+  </a>
+
+  <div class="page-header">
+    <h1>New Inspection</h1>
+    <p>Enter the details to create a new facility inspection.</p>
+  </div>
+
+  <div class="form-card">
+
+    <form [formGroup]="inspectionForm" (ngSubmit)="onSubmit()">
+
+      <div class="form-group">
+        <label>Facility *</label>
+
+        <select formControlName="facility_id">
+          <option value="">Select Facility</option>
+          @for (facility of facilities; track facility.id) {
+            <option [value]="facility.id">
+              {{ facility.facility_name }}
+            </option>
+          }
+        </select>
+
+        @if (inspectionForm.controls.facility_id.touched && inspectionForm.controls.facility_id.invalid) {
+          <small class="error">Please select a facility.</small>
+        }
+      </div>
+
+      <div class="form-group">
+        <label>Inspector</label>
+
+        <select formControlName="inspector_id">
+          <option value="">Select Inspector (Optional)</option>
+          @for (inspector of inspectors; track inspector.id) {
+            <option [value]="inspector.id">
+              {{ inspector.employee_name }}
+            </option>
+          }
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label>Inspection Date *</label>
+
+        <input
+          type="date"
+          formControlName="inspection_date"
+        />
+
+        @if (inspectionForm.controls.inspection_date.touched && inspectionForm.controls.inspection_date.invalid) {
+          <small class="error">Please select an inspection date.</small>
+        }
+      </div>
+
+      <div class="form-group">
+        <label>Condition Status *</label>
+
+        <select formControlName="condition_status">
+          <option value="Excellent">Excellent</option>
+          <option value="Good">Good</option>
+          <option value="Average">Average</option>
+          <option value="Poor">Poor</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label>Inspection Remarks</label>
+
+        <textarea
+          rows="4"
+          formControlName="remarks"
+          placeholder="Enter inspection remarks"
+        ></textarea>
+      </div>
+
+      @if (errorMessage) {
+        <p class="error">{{ errorMessage }}</p>
+      }
+
+      @if (successMessage) {
+        <p class="success">{{ successMessage }}</p>
+      }
+
+      <div class="form-actions">
+        <a routerLink="/inspections" class="cancel-button">Cancel</a>
+
+        <button type="submit" [disabled]="submitting">
+          {{ submitting ? 'Submitting...' : 'Submit Inspection' }}
+        </button>
+      </div>
+
+    </form>
+
+  </div>
+
+</div>

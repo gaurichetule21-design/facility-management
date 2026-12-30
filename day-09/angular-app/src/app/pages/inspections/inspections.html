@@ -1,0 +1,80 @@
+<div class="inspections-page">
+
+  <div class="page-header">
+    <div>
+      <h1>Inspections</h1>
+      <p>Monitor and manage facility inspection records.</p>
+    </div>
+
+    <a routerLink="/inspections/new" class="add-button">
+      + New Inspection
+    </a>
+  </div>
+
+  <div class="search-container">
+    <input
+      type="text"
+      placeholder="Search by facility, inspector, status or remarks..."
+      [(ngModel)]="searchText"
+    />
+  </div>
+
+
+  <div class="inspection-summary">
+
+    <div class="summary-card">
+      <span>Total Inspections</span>
+      <h2>{{ inspections.length }}</h2>
+    </div>
+
+    <div class="summary-card completed">
+      <span>Completed</span>
+      <h2>{{  completedCount  }}</h2>
+    </div>
+
+    <div class="summary-card pending">
+      <span>Pending</span>
+      <h2>{{ attentionCount }}</h2>
+    </div>
+
+  </div>
+
+  <div class="table-container">
+
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Facility</th>
+          <th>Inspector</th>
+          <th>Inspection Date</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        @for (inspection of filteredInspections; track inspection.id) {
+          <tr>
+            <td>{{ inspection.id }}</td>
+            <td><strong>{{ inspection.facility.facility_name }}</strong></td>
+            <td>{{ inspection.inspector.employee_name }}</td>
+            <td>{{ inspection.inspection_date | date:'dd MMM yyyy' }}</td>
+
+            <td>
+              <span
+                class="status"
+                [class.completed]="inspection.condition_status === 'Completed'"
+                [class.pending]="inspection.condition_status === 'Pending'"
+                [class.progress]="inspection.condition_status === 'In Progress'"
+              >
+                {{ inspection.condition_status }}
+              </span>
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+
+  </div>
+
+</div>

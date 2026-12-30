@@ -1,0 +1,62 @@
+<div class="dashboard">
+
+  <div class="page-header">
+    <div>
+      <h1>Dashboard</h1>
+      <p>Welcome to your Facility Management System.</p>
+    </div>
+
+    <span class="date-label">Facility Overview</span>
+  </div>
+
+  <div class="stats-grid">
+
+    @for (stat of stats; track stat.title) {
+      <div class="stat-card">
+
+        <div class="stat-info">
+          <p>{{ stat.title }}</p>
+          <h2>{{ stat.value }}</h2>
+        </div>
+
+        <div class="stat-icon" [class]="stat.color">
+          {{ stat.icon }}
+        </div>
+
+      </div>
+    }
+
+  </div>
+
+  <div class="overview-section">
+
+    <h2>System Overview</h2>
+
+    <div class="overview-card">
+      <h3>Facility Management</h3>
+      <p>
+        Monitor facilities, manage inspections, and track complaints
+        from one centralized dashboard.
+      </p>
+
+      <div class="overview-items">
+        <div>
+          <strong>Facilities</strong>
+          <span>Manage facility information</span>
+        </div>
+
+        <div>
+          <strong>Inspections</strong>
+          <span>Track inspection activities</span>
+        </div>
+
+        <div>
+          <strong>Complaints</strong>
+          <span>Monitor reported issues</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+</div>

@@ -1,0 +1,85 @@
+<div class="facilities-page">
+
+  <div class="page-header">
+    <div>
+      <h1>Facilities</h1>
+      <p>View and manage all registered facilities.</p>
+    </div>
+
+    <span class="total-count">
+      Total Facilities: {{ filteredFacilities.length }}
+    </span>
+  </div>
+
+  <div class="search-section">
+    <input
+      type="text"
+      placeholder="Search by facility name, location or type..."
+      [(ngModel)]="searchText"
+    />
+  </div>
+
+  @if (loading) {
+    <p class="message">Loading facilities...</p>
+  }
+
+  @if (errorMessage) {
+    <p class="error-message">{{ errorMessage }}</p>
+    <button (click)="loadFacilities()">Retry</button>
+  }
+
+  @if (!loading && !errorMessage) {
+
+    <div class="table-container">
+
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Facility Name</th>
+            <th>Location</th>
+            <th>Type</th>
+            <th>Condition</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          @for (facility of filteredFacilities; track facility.id) {
+            <tr>
+              <td>{{ facility.id }}</td>
+              <td><strong>{{ facility.facility_name }}</strong></td>
+              <td>{{ facility.location }}</td>
+              <td>{{ facility.facility_type }}</td>
+
+              <td>
+                <span
+                  class="status"
+                  [class.active]="facility.condition_status === 'Good' || facility.condition_status === 'Excellent'"
+                  [class.maintenance]="facility.condition_status === 'Average' || facility.condition_status === 'Poor'"
+                >
+                  {{ facility.condition_status }}
+                </span>
+              </td>
+
+              <td>
+                <a [routerLink]="['/facilities', facility.id]">
+                  View Details
+                </a>
+              </td>
+            </tr>
+          } @empty {
+            <tr>
+              <td colspan="6" class="empty-message">
+                No facilities found.
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+
+    </div>
+
+  }
+
+</div>

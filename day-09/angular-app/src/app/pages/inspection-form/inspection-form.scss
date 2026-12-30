@@ -1,0 +1,109 @@
+.form-page {
+  width: 100%;
+}
+
+.back-link {
+  display: inline-block;
+  color: #2563eb;
+  text-decoration: none;
+  margin-bottom: 20px;
+  font-size: 14px;
+}
+
+.page-header h1 {
+  color: #172033;
+  font-size: 28px;
+  margin-bottom: 8px;
+}
+
+.page-header p {
+  color: #8993a4;
+  font-size: 14px;
+}
+
+.form-card {
+  background: white;
+  border: 1px solid #e8edf3;
+  border-radius: 12px;
+  padding: 28px;
+  margin-top: 25px;
+  max-width: 750px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 22px;
+}
+
+.form-group label {
+  color: #263247;
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 9px;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  padding: 12px 14px;
+  border: 1px solid #dce2eb;
+  border-radius: 7px;
+  font-size: 14px;
+  outline: none;
+  font-family: Arial, sans-serif;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  border-color: #2563eb;
+}
+
+.form-group textarea {
+  resize: vertical;
+}
+
+.error {
+  color: #dc2626;
+  font-size: 12px;
+  margin-top: 7px;
+}
+
+.form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 28px;
+}
+
+.cancel-button,
+.form-actions button {
+  padding: 12px 20px;
+  border-radius: 7px;
+  font-size: 13px;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.cancel-button {
+  border: 1px solid #dce2eb;
+  color: #647084;
+  background: white;
+}
+
+.form-actions button {
+  background: #2563eb;
+  color: white;
+  border: none;
+}
+
+.form-actions button:hover {
+  background: #1d4ed8;
+}
+
+@media (max-width: 600px) {
+  .form-card {
+    padding: 18px;
+  }
+}

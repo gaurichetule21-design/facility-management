@@ -1,0 +1,91 @@
+
+.topbar {
+  height: 72px;
+  background: #ffffff;
+  border-bottom: 1px solid #e8edf3;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 30px;
+  font-family: Arial, sans-serif;
+}
+
+.brand,
+.topbar-right,
+.profile {
+  display: flex;
+  align-items: center;
+}
+
+.brand {
+  gap: 12px;
+}
+
+.brand-icon {
+  width: 42px;
+  height: 42px;
+  background: #2563eb;
+  color: white;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  font-size: 22px;
+  font-weight: bold;
+}
+
+.brand h2 {
+  margin: 0;
+  font-size: 19px;
+  color: #172033;
+}
+
+.brand span,
+.profile small {
+  display: block;
+  margin-top: 3px;
+  color: #8993a4;
+  font-size: 12px;
+}
+
+.topbar-right {
+  gap: 30px;
+}
+
+.status {
+  color: #16a36a;
+  font-size: 13px;
+}
+
+.profile {
+  gap: 10px;
+}
+
+.avatar {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: #dbeafe;
+  color: #1d4ed8;
+  font-weight: bold;
+}
+
+.profile strong {
+  color: #263247;
+  font-size: 13px;
+}
+
+@media (max-width: 600px) {
+  .topbar {
+    padding: 0 14px;
+  }
+
+  .topbar-right {
+    gap: 10px;
+  }
+
+  .status {
+    display: none;
+  }
+}
